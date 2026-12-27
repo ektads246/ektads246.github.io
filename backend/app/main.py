@@ -1,0 +1,24 @@
+from fastapi import FastAPI, HTTPException, UploadFile
+from PIL import UnidentifiedImageError
+
+from app.ocr import extract_text
+
+MAX_UPLOAD_BYTES = 5 * 1024 * 1024
+
+app = FastAPI()
+
+
+@app.get("/health")
+def report_health():
+    return {"status": "ok"}
+
+
+@app.post("/ocr")
+def read_screenshot(file: UploadFile):
+    image_bytes = file.file.read(MAX_UPLOAD_BYTES + 1)
+    if len(image_bytes) > MAX_UPLOAD_BYTES:
+        raise HTTPException(413, "Image is larger than 5 MB")
+    try:
+        return {"text": extract_text(image_bytes)}
+    except UnidentifiedImageError:
+        raise HTTPException(415, "File is not a readable image")
