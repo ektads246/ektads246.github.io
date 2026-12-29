@@ -3,17 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Screenshot checker</title>
-  <style rel="stylesheet" href="style.css"></style>
+  <title>Screenshot checker | Ekta Agnihotri</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/assets/favicon.ico">
 </head>
 <body>
-  <h1>Screenshot checker</h1>
-  <p>Upload your own photo at your peril. I'm a tester, I keep everything. (Kidding, nothing is stored.)</p>
-  <label id="drop-zone">
-    Drop a screenshot here, or choose one
-    <input type="file" id="file-input" accept="image/*">
-  </label>
-  <pre id="result" aria-live="polite"></pre>
+  <main class="shell page">
+    <p><a class="eyebrow" href="/">← Back to portfolio</a></p>
+    <h1>Screenshot <span class="gradient">checker</span></h1>
+    <p class="lead">Upload your own photo at your peril. I'm a tester, I keep everything. (Kidding, nothing is stored.)</p>
+    <label id="drop-zone">
+      Drop a screenshot here, or choose one
+      <input type="file" id="file-input" accept="image/*">
+    </label>
+    <pre id="result" aria-live="polite"></pre>
+  </main>
   <script src="app.js"></script>
 </body>
 </html>
