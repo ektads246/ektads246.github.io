@@ -37,7 +37,7 @@ def test_large_file_is_rejected():
 
     assert response.status_code == 413
 
-def test_empty_text_is_returned_from_image_with_no_text():
+def test_empty_string_is_returned_from_image_with_no_text():
     response = upload((DATA / "cat-watching-the-mummy.png").read_bytes(), "cat-watching-the-mummy.png")
 
     assert response.json()["text"] == ""

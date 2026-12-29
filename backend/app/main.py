@@ -1,11 +1,19 @@
 from fastapi import FastAPI, HTTPException, UploadFile
 from PIL import UnidentifiedImageError
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.ocr import extract_text, UnreadableImageError
 
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024
 
 app = FastAPI()
+
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://ekta-agnihotri.com"],
+    allow_methods=["GET", "POST"],
+)
 
 
 @app.get("/health")
