@@ -1,23 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Screenshot checker | Ekta Agnihotri</title>
+  <title>Screenshot Reader | Ekta Agnihotri</title>
   <link rel="stylesheet" href="/style.css">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 </head>
+
 <body>
   <main class="shell page">
     <p><a class="eyebrow" href="/">← Back to portfolio</a></p>
-    <h1>Screenshot <span class="gradient">checker</span></h1>
-    <p class="lead">Upload your own photo at your peril. I'm a tester, I keep everything. (Kidding, nothing is stored.)</p>
+    <h1>Screenshot <span class="gradient">Reader</span></h1>
+    <p class="lead">Upload your own photo at your peril. I'm a tester, I keep everything. (Kidding, nothing is stored.)
+    </p>
+    <p>No screenshot handy? Click or drag one of these.</p>
+    <div class="samples">
+      <img src="samples/login.png" alt="Sample login screen" tabindex="0">
+      <img src="samples/cart.png" alt="Sample shopping cart" tabindex="0">
+      <img src="samples/error.png" alt="Sample error message" tabindex="0">
+      <img src="samples/bar-chart.png" alt="Sample bar chart" tabindex="0">
+    </div>
     <label id="drop-zone">
-      Drop a screenshot here, or choose one
+      Drop a screenshot here or click one of the samples above to load it. <br>
       <input type="file" id="file-input" accept="image/*">
     </label>
     <pre id="result" aria-live="polite"></pre>
   </main>
   <script src="app.js"></script>
 </body>
+
 </html>

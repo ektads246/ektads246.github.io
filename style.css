@@ -2398,3 +2398,19 @@ html[data-theme="light"] {
   overflow-wrap: anywhere;
   color: var(--muted);
 }
+
+.samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.samples img {
+  width: 180px;
+  height: 120px;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
