@@ -4,6 +4,10 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.ocr import extract_text, UnreadableImageError
 
+from pydantic import BaseModel, Field
+
+from app.ai_scenario_generator import generate_scenarios
+
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024
 
 app = FastAPI()
@@ -30,3 +34,12 @@ def read_screenshot(file: UploadFile):
         return {"text": extract_text(image_bytes)}
     except UnreadableImageError:
         raise HTTPException(415, "File is not a readable image")
+
+
+class Requirement(BaseModel):
+    text: str = Field(min_length=10, max_length=1000)
+
+
+@app.post("/scenarios")
+def suggest_scenarios(requirement: Requirement):
+    return {"scenarios": generate_scenarios(requirement.text)}
