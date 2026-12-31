@@ -2414,3 +2414,25 @@ html[data-theme="light"] {
   border-radius: 8px;
   cursor: pointer;
 }
+
+#requirement {
+  display: block;
+  width: 100%;
+  min-height: 8rem;
+  margin: 0.5rem 0 1rem;
+  padding: 1rem;
+  font: inherit;
+  color: inherit;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+#scenarios {
+  list-style: none;
+  padding: 0;
+}
+
+#scenarios li {
+  padding: 0.5rem 0;
+}

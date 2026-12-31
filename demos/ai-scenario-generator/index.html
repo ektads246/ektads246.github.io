@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Requirement to scenarios | Ekta Agnihotri</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+
+</head>
+<body>
+  <main class="shell page">
+    <p><a class="eyebrow" href="/">← Back to portfolio</a></p>
+    <h1>Requirement to <span class="gradient">scenarios</span></h1>
+    <p class="lead">Enter a software requirement, then tick the scenarios you'd have missed.</p>
+    <form id="requirement-form">
+      <label for="requirement">Requirement (sent to an AI service, so nothing confidential)</label>
+      <textarea id="requirement" minlength="10" maxlength="1000" required
+        placeholder="Users can reset their password by email"></textarea>
+      <button class="action primary">Generate scenarios</button>
+    </form>
+    <p id="status" role="status"></p>
+    <ul id="scenarios"></ul>
+    <p id="missed"></p>
+    <p><a href="mailto:ekta.agnihotri93@gmail.com?subject=Scenario%20suggestion">Did I miss one? Email me your suggestion.</a></p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

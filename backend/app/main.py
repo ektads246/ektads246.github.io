@@ -8,6 +8,9 @@ from pydantic import BaseModel, Field
 
 from app.ai_scenario_generator import generate_scenarios
 
+import time
+from collections import deque
+
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024
 
 app = FastAPI()
@@ -36,10 +39,28 @@ def read_screenshot(file: UploadFile):
         raise HTTPException(415, "File is not a readable image")
 
 
+## ------------------------------AI Scenario Generation------------------------------
+
 class Requirement(BaseModel):
     text: str = Field(min_length=10, max_length=1000)
 
 
+recent_requests = deque()
+clock = time.monotonic
+
+def enforce_rate_limit():
+    now = clock()
+    while recent_requests and now - recent_requests[0] > 60:
+        recent_requests.popleft()
+    if len(recent_requests) >= 5:
+        raise HTTPException(429, "The demo is busy. Please try again in a minute.")
+    recent_requests.append(now)
+
+
 @app.post("/scenarios")
 def suggest_scenarios(requirement: Requirement):
-    return {"scenarios": generate_scenarios(requirement.text)}
+    enforce_rate_limit()
+    scenarios = generate_scenarios(requirement.text)
+    if not scenarios:
+        raise HTTPException(422, "Please enter a software requirement.")
+    return {"scenarios": scenarios}
