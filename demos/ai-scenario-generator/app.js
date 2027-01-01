@@ -71,7 +71,7 @@ form.addEventListener("submit", async (event) => {
   } catch {
     status.textContent = "The demo is unavailable. Please try again shortly.";
   } finally {
-    button.disabled = false;
+    generateButton.disabled = false;
   }
 });
 
