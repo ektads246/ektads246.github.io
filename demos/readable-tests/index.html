@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Readable tests | Ekta Agnihotri</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <main class="shell page">
+    <p><a class="eyebrow" href="/">← Back to portfolio</a></p>
+    <h1>Readable <span class="gradient">tests</span></h1>
+    <p>A test report is read by more people than wrote the tests: developers, product owners and whoever is deciding if a release can go out. A good test name tells them what was checked and what was expected, without opening the code.</p>
+    <p>Compare <code>test_invalid_upload</code> with <code>test_text_type_file_is_rejected</code>. When the first one fails, you know something is wrong with uploads. When the second fails, you know that a text file, which should have been turned away, was not.</p>
+    <p>The same habit can carry clarity through all the code, in the test framework and in the application itself. When functions and variables are named for what they do and hold, the code explains itself and needs far fewer comments.</p>
+    <p>Read together, the names below describe how this site is meant to behave. They are the real tests behind its demos.</p>
+
+    <button type="button" class="action primary" id="load-all">Load latest results</button>
+    <p id="build" role="status">Loading tests…</p>
+
+    <h2>API tests</h2>
+    <ul class="test-list" id="api-tests"></ul>
+    <h2>UI tests</h2>
+    <ul class="test-list" id="ui-tests"></ul>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

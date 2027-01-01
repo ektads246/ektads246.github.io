@@ -2440,3 +2440,16 @@ html[data-theme="light"] {
 #scenarios li {
   padding: 0.5rem 0;
 }
+
+.test-list { list-style: none; padding: 0; }
+.test-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+}
+.test-list a { flex: 1 1 20rem; overflow-wrap: anywhere; }
+.test-list [data-outcome="passed"] { color: #4ade80; }
+.test-list [data-outcome="failed"] { color: #fca5a5; }

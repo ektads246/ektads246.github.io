@@ -8,7 +8,7 @@ def request_scenarios():
     return client.post("/scenarios", json={"text": "Users can log in"})
     
 
-def test_anthropic_api_returns_scenarios_when_provided_with_valid_requirement(monkeypatch):
+def test_scenario_generator_returns_scenarios_when_provided_with_valid_requirement(monkeypatch):
     monkeypatch.setattr(main, "generate_scenarios", lambda text: ["Valid login"])
 
     response = request_scenarios()
@@ -16,19 +16,19 @@ def test_anthropic_api_returns_scenarios_when_provided_with_valid_requirement(mo
     assert response.json() == {"scenarios": ["Valid login"]}
 
 
-def test_anthropic_api_rejects_too_short_requirement():
+def test_scenario_generator_rejects_too_short_requirement():
     response = client.post("/scenarios", json={"text": "Login"})
 
     assert response.status_code == 422
 
 
-def test_anthropic_api_rejects_empty_requirement():
+def test_scenario_generator_rejects_empty_requirement():
     response = client.post("/scenarios", json={"text": ""})
 
     assert response.status_code == 422
 
 
-def test_anthropic_api_rejects_non_requirement(monkeypatch):
+def test_scenario_generator_rejects_non_requirement(monkeypatch):
     monkeypatch.setattr(main, "generate_scenarios", lambda text: [])
 
     response = client.post("/scenarios", json={"text": "This is not a requirement"})
@@ -36,7 +36,7 @@ def test_anthropic_api_rejects_non_requirement(monkeypatch):
     assert response.status_code == 422
 
 
-def test_anthropic_api_rejects_too_many_requests(monkeypatch):
+def test_scenario_generator_rejects_too_many_requests(monkeypatch):
     monkeypatch.setattr(main, "generate_scenarios", lambda text: ["Valid login"])
 
     for _ in range(5):
@@ -47,7 +47,7 @@ def test_anthropic_api_rejects_too_many_requests(monkeypatch):
     assert response.status_code == 429
 
 
-def test_anthropic_api_allows_requests_after_waiting(monkeypatch):
+def test_scenario_generator_allows_requests_after_waiting(monkeypatch):
     monkeypatch.setattr(main, "generate_scenarios", lambda text: ["Valid login"])
     monkeypatch.setattr(main, "current_time_in_seconds", lambda: 1000)
     for _ in range(5):
@@ -59,7 +59,7 @@ def test_anthropic_api_allows_requests_after_waiting(monkeypatch):
     assert request_scenarios().status_code == 200
 
 
-def test_anthropic_api_rejects_requirement_exceeding_max_length():
+def test_scenario_generator_rejects_requirement_exceeding_max_length():
     long_requirement = "A" * 1001  # 1001 characters
     response = client.post("/scenarios", json={"text": long_requirement})
 
