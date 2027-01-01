@@ -3,7 +3,7 @@ const MAX_MAILTO_LENGTH = 1900;
 
 const form = document.getElementById("requirement-form");
 const requirement = document.getElementById("requirement");
-const button = form.querySelector("button");
+const generateButton = form.querySelector("button");
 const status = document.getElementById("status");
 const list = document.getElementById("scenarios");
 const missed = document.getElementById("missed");
