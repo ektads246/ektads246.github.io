@@ -46,10 +46,10 @@ class Requirement(BaseModel):
 
 
 recent_requests = deque()
-clock = time.monotonic
+current_time_in_seconds = time.monotonic
 
 def enforce_rate_limit():
-    now = clock()
+    now = current_time_in_seconds()
     while recent_requests and now - recent_requests[0] > 60:
         recent_requests.popleft()
     if len(recent_requests) >= 5:

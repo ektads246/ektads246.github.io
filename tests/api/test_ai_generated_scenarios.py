@@ -49,12 +49,12 @@ def test_anthropic_api_rejects_too_many_requests(monkeypatch):
 
 def test_anthropic_api_allows_requests_after_waiting(monkeypatch):
     monkeypatch.setattr(main, "generate_scenarios", lambda text: ["Valid login"])
-    monkeypatch.setattr(main, "clock", lambda: 1000)
+    monkeypatch.setattr(main, "current_time_in_seconds", lambda: 1000)
     for _ in range(5):
         request_scenarios()
     assert request_scenarios().status_code == 429
     
-    monkeypatch.setattr(main, "clock", lambda: 1061)
+    monkeypatch.setattr(main, "current_time_in_seconds", lambda: 1061)
     
     assert request_scenarios().status_code == 200
 

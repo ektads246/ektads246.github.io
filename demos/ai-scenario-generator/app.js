@@ -5,8 +5,8 @@ const form = document.getElementById("requirement-form");
 const requirement = document.getElementById("requirement");
 const generateButton = form.querySelector("button");
 const status = document.getElementById("status");
-const list = document.getElementById("scenarios");
-const missed = document.getElementById("missed");
+const scenarioList = document.getElementById("scenarios");
+const missedCountMessage = document.getElementById("missed");
 const suggest = document.getElementById("suggest");
 const draftPanel = document.getElementById("draft-panel");
 const draftText = document.getElementById("draft-text");
@@ -21,7 +21,7 @@ function addScenario(text) {
   label.append(checkbox, ` ${text} `);
   const item = document.createElement("li");
   item.append(label);
-  list.append(item);
+  scenarioList.append(item);
 }
 
 function mailtoWithBody(body) {
@@ -38,8 +38,8 @@ function prepareDraft(text, scenarios) {
 }
 
 function clearResults() {
-  list.replaceChildren();
-  missed.textContent = "";
+  scenarioList.replaceChildren();
+  missedCountMessage.textContent = "";
   draftText.value = "";
   draftPanel.hidden = true;
   copyStatus.textContent = "";
@@ -76,9 +76,9 @@ form.addEventListener("submit", async (event) => {
   }
 });
 
-list.addEventListener("change", () => {
-  const ticked = list.querySelectorAll("input:checked").length;
-  missed.textContent = `You'd have missed ${ticked} of ${list.children.length}.`;
+scenarioList.addEventListener("change", () => {
+  const ticked = scenarioList.querySelectorAll("input:checked").length;
+  missedCountMessage.textContent = `You'd have missed ${ticked} of ${scenarioList.children.length}.`;
 });
 
 suggest.addEventListener("click", () => {
