@@ -62,6 +62,7 @@ form.addEventListener("submit", async (event) => {
     const body = await response.json();
     if (response.ok) {
       body.scenarios.forEach(addScenario);
+      prepareDraft(text, body.scenarios);
       status.textContent = "Tick the ones you'd have missed.";
     } else {
       status.textContent = typeof body.detail === "string"
