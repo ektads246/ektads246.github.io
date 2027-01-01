@@ -2415,10 +2415,10 @@ html[data-theme="light"] {
   cursor: pointer;
 }
 
-#requirement {
+#requirement,
+#draft-text {
   display: block;
   width: 100%;
-  min-height: 8rem;
   margin: 0.5rem 0 1rem;
   padding: 1rem;
   font: inherit;
@@ -2426,6 +2426,10 @@ html[data-theme="light"] {
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 8px;
+}
+
+#requirement {
+  min-height: 8rem;
 }
 
 #scenarios {

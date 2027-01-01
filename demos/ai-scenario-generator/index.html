@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +9,7 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 
 </head>
+
 <body>
   <main class="shell page">
     <p><a class="eyebrow" href="/">← Back to portfolio</a></p>
@@ -22,8 +24,15 @@
     <p id="status" role="status"></p>
     <ul id="scenarios"></ul>
     <p id="missed"></p>
-    <p><a href="mailto:ekta.agnihotri93@gmail.com?subject=Scenario%20suggestion">Did I miss one? Email me your suggestion.</a></p>
+    <p><a href="mailto:ekta.agnihotri93@gmail.com?subject=Scenario%20suggestion">Did I miss one? Email me your
+        suggestion.</a></p>
+    <div id="draft-panel" hidden>
+      <textarea id="draft-text" rows="10" readonly aria-label="Suggested email message"></textarea>
+      <button type="button" class="action" id="copy-draft">Copy message</button>
+      <p id="copy-status" role="status"></p>
+    </div>
   </main>
   <script src="app.js"></script>
 </body>
+
 </html>
